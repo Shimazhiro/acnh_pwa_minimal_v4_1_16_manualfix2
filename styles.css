@@ -130,46 +130,6 @@ select:disabled,input:disabled{opacity:.55}
   .badge{max-width:100%;white-space:normal;}
 }
 
-/* v4.1.15 compact list (mobile-first) */
-body{overflow-x:hidden;}
-.listArea{overflow-x:hidden;}
-.cRow{
-  display:grid;
-  grid-template-columns: auto 3.8em 1fr;
-  gap:10px;
-  align-items:center;
-  padding:10px 12px;
-  border-bottom:1px solid rgba(0,0,0,0.08);
-}
-.cNo{font-variant-numeric: tabular-nums; color: rgba(0,0,0,0.65);}
-.cNameBtn{
-  text-align:left;
-  background:transparent;
-  border:none;
-  padding:0;
-  margin:0;
-  font-size:16px;
-  line-height:1.2;
-  color: inherit;
-}
-.cNameBtn:active{opacity:0.7;}
-.cChk{display:flex;align-items:center;gap:6px;}
-.cChkLabel{font-size:12px;color:rgba(0,0,0,0.7);}
-.cDetail{
-  grid-column: 1 / -1;
-  margin-top:6px;
-  padding:10px;
-  border-radius:10px;
-  background: rgba(0,0,0,0.04);
-}
-.cDetailLine{display:flex;justify-content:space-between;gap:10px;padding:3px 0;}
-.cKey{font-size:12px;color:rgba(0,0,0,0.65);white-space:nowrap;}
-.cVal{font-size:13px;color:rgba(0,0,0,0.85);text-align:right;}
-/* Reduce flicker / tap highlight */
-.tabs button{transition: background-color .15s ease, color .15s ease; box-shadow:none;}
-.tabs button:active{opacity:1;}
-.tabs button.active{background: rgba(0,0,0,0.08);}
-select, input, button{ -webkit-tap-highlight-color: rgba(0,0,0,0); }
 
 .kindPill{
   display:inline-block;
@@ -182,13 +142,57 @@ select, input, button{ -webkit-tap-highlight-color: rgba(0,0,0,0); }
   color: rgba(0,0,0,0.75);
 }
 
-.verTag{
-  margin-left:8px;
-  padding:4px 10px;
-  border-radius:999px;
-  background: rgba(0,0,0,0.06);
-  font-size:12px;
-  font-weight:700;
-  color: rgba(0,0,0,0.65);
-  align-self:center;
+
+/* v4.1.19 tab readability (segmented control) */
+.tabs{
+  display:flex;
+  gap:10px;
+  padding:0;
+  margin:10px 0 14px;
+  flex-wrap:wrap;
 }
+.tabs button{
+  flex: 0 0 auto;
+  min-width: 96px;
+  padding:10px 14px;
+  border-radius:999px;
+  border:1px solid rgba(0,0,0,0.14);
+  background: rgba(0,0,0,0.04);
+  color: rgba(0,0,0,0.78);
+  font-weight:700;
+  font-size:15px;
+  line-height:1;
+  transition: background-color .12s ease, border-color .12s ease, color .12s ease;
+}
+.tabs button.active{
+  background:#fff;
+  border-color: rgba(0,0,0,0.28);
+  color: rgba(0,0,0,0.92);
+  box-shadow: 0 1px 0 rgba(0,0,0,0.03);
+}
+.tabs button:active{opacity:1;}
+
+/* v4.1.19 compact list layout */
+.cRow{
+  display:grid;
+  grid-template-columns: 3.8em 1fr auto;
+  gap:10px;
+  align-items:center;
+  padding:12px 12px;
+  border-bottom:1px solid rgba(0,0,0,0.08);
+}
+.cNo{
+  font-variant-numeric: tabular-nums;
+  color: rgba(0,0,0,0.65);
+  font-weight:700;
+}
+.cChk{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  user-select:none;
+}
+.cChk input{width:18px;height:18px;}
+.cChkLabel{font-size:12px;color:rgba(0,0,0,0.70);font-weight:700;}
+
+body{overflow-x:hidden;}

@@ -9,7 +9,7 @@ const $ = (sel) => document.querySelector(sel);
 const STORAGE_KEY = "acnh_checklist_v4.1";
 
 const defaultState = {
-  meta: { version: "4.1.18" },
+  meta: { version: "4.1.19" },
   settings: {
     hemisphere: "north", // north | south
     nowMode: "auto",     // auto | manual
@@ -78,7 +78,7 @@ function migrateIfNeeded(obj){
 
   // version migration (keep marks)
   const prevVer = (merged.meta && merged.meta.version) ? String(merged.meta.version) : "";
-  const curVer  = "4.1.18";
+  const curVer  = "4.1.19";
   merged.meta = { ...(merged.meta || {}), version: curVer };
 
   if (prevVer !== curVer) {
@@ -285,7 +285,7 @@ function renderList(kind, items){
           <div class="kindPill">${title}</div>
           <div class="small">${hemiLabel} / 日時判定（${s.nowMode==="auto"?`自動：${whenAuto}`:`手動：${whenManual}` }）</div>
         </div>
-        <div class="badge">${filtered.length} 件</div><div class="verTag">v4.1.18</div>
+        <div class="badge">${filtered.length} 件</div>
       </div>
 
       <div class="sectionGrid">

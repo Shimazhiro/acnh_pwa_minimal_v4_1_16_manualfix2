@@ -1,4 +1,4 @@
-const CACHE_NAME = "acnh-checklist-v4-1-18";
+const CACHE_NAME = "acnh-checklist-v4-1-19";
 const ASSETS = [
   "./",
   "./index.html",
