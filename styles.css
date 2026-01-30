@@ -167,6 +167,28 @@ body{overflow-x:hidden;}
 .cVal{font-size:13px;color:rgba(0,0,0,0.85);text-align:right;}
 /* Reduce flicker / tap highlight */
 .tabs button{transition: background-color .15s ease, color .15s ease; box-shadow:none;}
-.tabs button:active{opacity:.85;}
+.tabs button:active{opacity:1;}
 .tabs button.active{background: rgba(0,0,0,0.08);}
 select, input, button{ -webkit-tap-highlight-color: rgba(0,0,0,0); }
+
+.kindPill{
+  display:inline-block;
+  margin-top:6px;
+  padding:4px 10px;
+  border-radius:999px;
+  background: rgba(0,0,0,0.06);
+  font-size:12px;
+  font-weight:600;
+  color: rgba(0,0,0,0.75);
+}
+
+.verTag{
+  margin-left:8px;
+  padding:4px 10px;
+  border-radius:999px;
+  background: rgba(0,0,0,0.06);
+  font-size:12px;
+  font-weight:700;
+  color: rgba(0,0,0,0.65);
+  align-self:center;
+}
